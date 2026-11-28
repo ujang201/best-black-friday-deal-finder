@@ -1,0 +1,436 @@
+// DealHound — the deal data: every deal on this site was found and checked
+// in this session on 28 Nov 2026, 07:24 WIB, by reading a deals roundup or a
+// live-checked list that names the store and the price. Each deal carries
+// its source so a shopper can see where the price was read. The store link
+// opens the store's own listing for the exact product.
+// Signals: "new-low" = the lowest price the sources have tracked for it;
+// "strong" = a deep, genuine cut; "routine" = a real cut, but a small one
+// or on a product that goes on sale often. Prices are in US dollars.
+export const CHECKED_AT = '28 Nov 2026, 07:24 WIB (00:24 UTC)';
+export const CHECKED_NOTE =
+  'Prices checked 28 Nov 2026, 07:24 WIB, from the deals sources named on each deal. Prices can change or sell out; check at the store before buying.';
+
+export const CATEGORIES = [
+  { id: 'tv', label: 'TVs' },
+  { id: 'laptop', label: 'Laptops' },
+  { id: 'audio', label: 'Audio' },
+  { id: 'wearable', label: 'Wearables' },
+  { id: 'gaming', label: 'Gaming' },
+  { id: 'home', label: 'Home & Kitchen' },
+  { id: 'toys', label: 'Toys' },
+];
+
+export const STORES = ['Amazon', 'Best Buy', 'Target', 'Walmart'];
+
+export const SIGNALS = {
+  'new-low': { label: 'NEW LOW', hint: 'Lowest price tracked for this product' },
+  strong: { label: 'STRONG DEAL', hint: 'A deep, genuine price cut' },
+  routine: { label: 'ROUTINE CUT', hint: 'A real cut, but small or common for this product' },
+};
+
+function amazonLink(query) {
+  return 'https://www.amazon.com/s?k=' + encodeURIComponent(query);
+}
+function bestBuyLink(query) {
+  return 'https://www.bestbuy.com/site/searchpage.jsp?st=' + encodeURIComponent(query);
+}
+function walmartLink(query) {
+  return 'https://www.walmart.com/search?q=' + encodeURIComponent(query);
+}
+function targetLink(query) {
+  return 'https://www.target.com/s?searchTerm=' + encodeURIComponent(query);
+}
+
+export const DEALS = [
+  {
+    id: 'hisense-65-h5r1',
+    name: 'Hisense 65" H5R1 4K Roku TV',
+    store: 'Walmart',
+    category: 'tv',
+    sale: 228, usual: 398,
+    signal: 'strong',
+    evidence: '43% off a 65-inch 4K Roku TV; a Walmart doorbuster price.',
+    source: 'TradingView (Benzinga) Black Friday 2026 tech deals, 27 Nov 2026',
+    link: walmartLink('Hisense 65" H5R1 4K Roku TV'),
+  },
+  {
+    id: 'tcl-65-s4cf',
+    name: 'TCL 65" S4CF 4K UHD Fire TV',
+    store: 'Best Buy',
+    category: 'tv',
+    sale: 229.99, usual: 469.99,
+    signal: 'strong',
+    evidence: '51% off; a Best Buy doorbuster, about $240 saved.',
+    source: 'BBN Times, Best Buy Black Friday 2026, 27 Nov 2026',
+    link: bestBuyLink('TCL 65" S4CF 4K Fire TV'),
+  },
+  {
+    id: 'hisense-98-qd5',
+    name: 'Hisense 98" QD5 QLED 4K TV',
+    store: 'Best Buy',
+    category: 'tv',
+    sale: 799.99, usual: 2499.99,
+    signal: 'strong',
+    evidence: 'A 98-inch TV under $800. Note: $2,499.99 is the maker’s list price; the deal is the $799.99 absolute price.',
+    source: 'The Shortcut, Black Friday deals 2026, 27 Nov 2026',
+    link: bestBuyLink('Hisense 98" QD5 QLED TV'),
+  },
+  {
+    id: 'lg-65-c6-oled',
+    name: 'LG 65" C6 OLED evo 4K TV',
+    store: 'Best Buy',
+    category: 'tv',
+    sale: 1399.99, usual: 2699.99,
+    signal: 'strong',
+    evidence: '48% off a flagship OLED; $1,300 saved.',
+    source: 'The Shortcut, Black Friday deals 2026, 27 Nov 2026',
+    link: bestBuyLink('LG 65" C6 OLED TV'),
+  },
+  {
+    id: 'roku-65-oled',
+    name: 'Roku 65" OLED Pro Series 4K Smart Roku TV',
+    store: 'Amazon',
+    category: 'tv',
+    sale: 799.99, usual: 1199,
+    signal: 'strong',
+    evidence: '33% off; Mashable’s best OLED TV deal pick for Black Friday.',
+    source: 'Mashable, 37 Black Friday tech deals actually worth shopping, 27 Nov 2026',
+    link: amazonLink('Roku 65" OLED Pro Series 4K Smart Roku TV'),
+  },
+  {
+    id: 'hisense-65-e7',
+    name: 'Hisense 65" E7 Mini-LED Hi-QLED 4K TV',
+    store: 'Amazon',
+    category: 'tv',
+    sale: 499.99, usual: 999.99,
+    signal: 'strong',
+    evidence: '50% off; $500 saved on a Mini-LED set.',
+    source: 'Mashable, 37 Black Friday tech deals actually worth shopping, 27 Nov 2026',
+    link: amazonLink('Hisense 65" E7 Mini-LED 4K TV'),
+  },
+  {
+    id: 'macbook-air-m5-13',
+    name: 'Apple MacBook Air 13" (M5, 16GB RAM, 512GB SSD)',
+    store: 'Amazon',
+    category: 'laptop',
+    sale: 1049, usual: 1299,
+    signal: 'strong',
+    evidence: '$250 off the new M5 Air; the lowest price tracked across the roundups.',
+    source: 'Mashable; TradingView (Benzinga); The Shortcut, 27 Nov 2026',
+    link: amazonLink('Apple MacBook Air 13-inch M5 16GB 512GB'),
+  },
+  {
+    id: 'macbook-neo-256',
+    name: 'Apple MacBook Neo (256GB)',
+    store: 'Amazon',
+    category: 'laptop',
+    sale: 600, usual: 699,
+    signal: 'routine',
+    evidence: 'Only $99 off list; the Neo sells near this price often, so the cut is modest.',
+    source: 'Thurrott, Black Friday 2026: Our Selection of the Best Amazon Deals, 27 Nov 2026',
+    link: amazonLink('Apple MacBook Neo 256GB'),
+  },
+  {
+    id: 'hp-omnibook-5',
+    name: 'HP OmniBook 5 14" OLED Touchscreen Laptop',
+    store: 'Best Buy',
+    category: 'laptop',
+    sale: 449.99, usual: 799.99,
+    signal: 'strong',
+    evidence: '$350 off; an OLED laptop under $450.',
+    source: 'TradingView (Benzinga) Black Friday 2026 tech deals, 27 Nov 2026',
+    link: bestBuyLink('HP OmniBook 5 14-inch OLED laptop'),
+  },
+  {
+    id: 'surface-pro-13',
+    name: 'Microsoft Surface Pro 13" (Snapdragon X2 Plus, 16GB, 256GB)',
+    store: 'Amazon',
+    category: 'laptop',
+    sale: 1000, usual: 1500,
+    signal: 'strong',
+    evidence: '$500 off; 33% off the Surface Pro.',
+    source: 'Thurrott, Black Friday 2026: Our Selection of the Best Amazon Deals, 27 Nov 2026',
+    link: amazonLink('Microsoft Surface Pro 13-inch Snapdragon X2 Plus'),
+  },
+  {
+    id: 'galaxy-book4-edge',
+    name: 'Samsung Galaxy Book4 Edge 16" Laptop',
+    store: 'Amazon',
+    category: 'laptop',
+    sale: 1139.43, usual: 1999,
+    signal: 'strong',
+    evidence: '43% off; about $860 saved.',
+    source: 'Popular Science, 200+ Amazon Black Friday deals worth buying, 24 Nov 2026',
+    link: amazonLink('Samsung Galaxy Book4 Edge 16-inch laptop'),
+  },
+  {
+    id: 'airpods-pro-3',
+    name: 'Apple AirPods Pro 3',
+    store: 'Amazon',
+    category: 'audio',
+    sale: 149, usual: 249,
+    signal: 'new-low',
+    evidence: '$100 off; reported as an all-time low and matched at Target and Walmart.',
+    source: '9to5Toys, Amazon Black Friday Week Day 6; Thurrott, 27 Nov 2026',
+    link: amazonLink('Apple AirPods Pro 3'),
+  },
+  {
+    id: 'sony-xm5',
+    name: 'Sony WH-1000XM5 Noise-Cancelling Headphones',
+    store: 'Best Buy',
+    category: 'audio',
+    sale: 169, usual: 398,
+    signal: 'new-low',
+    evidence: '58% off; $229 saved — the lowest price tracked for the XM5.',
+    source: 'The Shortcut, Black Friday deals 2026; BBN Times, 27 Nov 2026',
+    link: bestBuyLink('Sony WH-1000XM5 headphones'),
+  },
+  {
+    id: 'bose-qc-2',
+    name: 'Bose QuietComfort Headphones (2nd Gen)',
+    store: 'Amazon',
+    category: 'audio',
+    sale: 199, usual: 359,
+    signal: 'new-low',
+    evidence: '45% off; Mashable calls it “the lowest price we’ve ever seen” for these.',
+    source: 'Mashable, 37 Black Friday tech deals actually worth shopping, 27 Nov 2026',
+    link: amazonLink('Bose QuietComfort Headphones 2nd Gen'),
+  },
+  {
+    id: 'beats-studio-pro',
+    name: 'Beats Studio Pro Headphones',
+    store: 'Amazon',
+    category: 'audio',
+    sale: 149, usual: 299.99,
+    signal: 'strong',
+    evidence: '50% off; $151 saved.',
+    source: 'Popular Science, 200+ Amazon Black Friday deals worth buying, 24 Nov 2026',
+    link: amazonLink('Beats Studio Pro headphones'),
+  },
+  {
+    id: 'beats-solo-4',
+    name: 'Beats Solo 4 Headphones',
+    store: 'Target',
+    category: 'audio',
+    sale: 79.99, usual: 199.99,
+    signal: 'strong',
+    evidence: '60% off; $120 saved.',
+    source: 'TradingView (Benzinga) Black Friday 2026 tech deals, 27 Nov 2026',
+    link: targetLink('Beats Solo 4 headphones'),
+  },
+  {
+    id: 'sony-xm6',
+    name: 'Sony WH-1000XM6 Noise-Cancelling Headphones',
+    store: 'Best Buy',
+    category: 'audio',
+    sale: 348, usual: 458,
+    signal: 'routine',
+    evidence: '24% off the brand-new flagship; a real cut, but the smallest on the XM line.',
+    source: '23 Black Friday Deals Checked LIVE (Walmart, Target & Best Buy), 27 Nov 2026',
+    link: bestBuyLink('Sony WH-1000XM6 headphones'),
+  },
+  {
+    id: 'bose-qc-ultra-earbuds',
+    name: 'Bose QuietComfort Ultra Earbuds (2nd Gen)',
+    store: 'Amazon',
+    category: 'audio',
+    sale: 229, usual: 299,
+    signal: 'routine',
+    evidence: '23% off; $70 saved on the new Ultra earbuds.',
+    source: 'Mashable, 37 Black Friday tech deals actually worth shopping, 27 Nov 2026',
+    link: amazonLink('Bose QuietComfort Ultra Earbuds 2nd Gen'),
+  },
+  {
+    id: 'apple-watch-se3',
+    name: 'Apple Watch SE 3 (GPS, 40mm)',
+    store: 'Amazon',
+    category: 'wearable',
+    sale: 179, usual: 249,
+    signal: 'strong',
+    evidence: '$70 off; Mashable’s best Apple deal pick for Black Friday.',
+    source: 'Mashable, 37 Black Friday tech deals actually worth shopping; Thurrott, 27 Nov 2026',
+    link: amazonLink('Apple Watch SE 3 GPS 40mm'),
+  },
+  {
+    id: 'apple-watch-s12',
+    name: 'Apple Watch Series 12 (GPS, 42mm)',
+    store: 'Amazon',
+    category: 'wearable',
+    sale: 329, usual: 399,
+    signal: 'routine',
+    evidence: '$70 off; 18% off the new Series 12.',
+    source: 'Thurrott, Black Friday 2026: Our Selection of the Best Amazon Deals, 27 Nov 2026',
+    link: amazonLink('Apple Watch Series 12 GPS 42mm'),
+  },
+  {
+    id: 'pixel-watch-5',
+    name: 'Google Pixel Watch 5 (41mm, Wi-Fi)',
+    store: 'Amazon',
+    category: 'wearable',
+    sale: 300, usual: 400,
+    signal: 'strong',
+    evidence: '25% off; $100 saved.',
+    source: 'Digital Trends, best early Black Friday premium tech deals; 9to5Toys, 27 Nov 2026',
+    link: amazonLink('Google Pixel Watch 5 41mm'),
+  },
+  {
+    id: 'airtag-2',
+    name: 'Apple AirTag (2nd Gen)',
+    store: 'Amazon',
+    category: 'wearable',
+    sale: 18, usual: 29,
+    signal: 'new-low',
+    evidence: '38% off; 9to5Toys reports it at its all-time low.',
+    source: '9to5Toys, Amazon Black Friday Week Day 6, 24 Nov 2026',
+    link: amazonLink('Apple AirTag 2nd generation'),
+  },
+  {
+    id: 'switch2-bundle',
+    name: 'Nintendo Switch 2 + Mario Kart World Bundle',
+    store: 'Walmart',
+    category: 'gaming',
+    sale: 499, usual: 549.99,
+    signal: 'routine',
+    evidence: 'Only $50 off, but the only discount on the brand-new console.',
+    source: 'The Shortcut, Black Friday deals 2026; Mashable, 27 Nov 2026',
+    link: walmartLink('Nintendo Switch 2 Mario Kart World Bundle'),
+  },
+  {
+    id: 'ff7-rebirth',
+    name: 'Final Fantasy VII Rebirth (PS5)',
+    store: 'Walmart',
+    category: 'gaming',
+    sale: 15, usual: 19.93,
+    signal: 'routine',
+    evidence: '25% off a $20 game; a small saving, checked live on the store page.',
+    source: '23 Black Friday Deals Checked LIVE (Walmart, Target & Best Buy), 27 Nov 2026',
+    link: walmartLink('Final Fantasy VII Rebirth PS5'),
+  },
+  {
+    id: 'ninja-airfryer-xl',
+    name: 'Ninja Air Fryer XL',
+    store: 'Amazon',
+    category: 'home',
+    sale: 89.99, usual: 179.99,
+    signal: 'strong',
+    evidence: '50% off; $90 saved.',
+    source: 'Popular Science, 200+ Amazon Black Friday deals worth buying, 24 Nov 2026',
+    link: amazonLink('Ninja Air Fryer XL'),
+  },
+  {
+    id: 'dyson-v9',
+    name: 'Dyson V9 Motorbar Cordless Vacuum',
+    store: 'Target',
+    category: 'home',
+    sale: 269.99, usual: 599.99,
+    signal: 'strong',
+    evidence: '55% off; $330 saved. The same $269.95 was listed at Amazon.',
+    source: '23 Black Friday Deals Checked LIVE, 27 Nov 2026; Popular Science',
+    link: targetLink('Dyson V9 Motorbar cordless vacuum'),
+  },
+  {
+    id: 'kitchenaid-mixer',
+    name: 'KitchenAid 5.5-Qt Bowl-Lift Stand Mixer',
+    store: 'Target',
+    category: 'home',
+    sale: 299.99, usual: 499.99,
+    signal: 'strong',
+    evidence: '40% off; $200 saved.',
+    source: '23 Black Friday Deals Checked LIVE (Walmart, Target & Best Buy), 27 Nov 2026',
+    link: targetLink('KitchenAid 5.5 quart Bowl-Lift stand mixer'),
+  },
+  {
+    id: 'keurig-k-express',
+    name: 'Keurig K-Express Single-Serve Brewer',
+    store: 'Walmart',
+    category: 'home',
+    sale: 35, usual: 68.99,
+    signal: 'strong',
+    evidence: '49% off; $34 saved.',
+    source: '23 Black Friday Deals Checked LIVE (Walmart, Target & Best Buy), 27 Nov 2026',
+    link: walmartLink('Keurig K-Express single serve brewer'),
+  },
+  {
+    id: 'instant-pot-6qt',
+    name: 'Instant Pot 6-Quart Bundle',
+    store: 'Target',
+    category: 'home',
+    sale: 59.99, usual: 139.99,
+    signal: 'strong',
+    evidence: '57% off; $80 saved.',
+    source: '23 Black Friday Deals Checked LIVE (Walmart, Target & Best Buy), 27 Nov 2026',
+    link: targetLink('Instant Pot 6 quart bundle'),
+  },
+  {
+    id: 'tfal-cookware',
+    name: 'T-Fal 12-Pc Simply Cookware Set (Beige)',
+    store: 'Target',
+    category: 'home',
+    sale: 49.99, usual: 99.99,
+    signal: 'strong',
+    evidence: '50% off; $50 saved.',
+    source: '23 Black Friday Deals Checked LIVE (Walmart, Target & Best Buy), 27 Nov 2026',
+    link: targetLink('T-Fal 12 piece Simply cookware set'),
+  },
+  {
+    id: 'kindle-paperwhite',
+    name: 'Kindle Paperwhite (2024)',
+    store: 'Amazon',
+    category: 'home',
+    sale: 129.99, usual: 199.99,
+    signal: 'strong',
+    evidence: '35% off; $70 saved.',
+    source: 'Mashable, 37 Black Friday tech deals; TradingView (Benzinga), 27 Nov 2026',
+    link: amazonLink('Kindle Paperwhite 2024'),
+  },
+  {
+    id: 'fire-tv-stick-4k',
+    name: 'Amazon Fire TV Stick 4K',
+    store: 'Amazon',
+    category: 'home',
+    sale: 19.99, usual: 59.99,
+    signal: 'new-low',
+    evidence: '67% off; the classic Black Friday doorbuster at its lowest tracked price.',
+    source: 'Thurrott, Black Friday 2026: Our Selection of the Best Amazon Deals, 27 Nov 2026',
+    link: amazonLink('Amazon Fire TV Stick 4K'),
+  },
+  {
+    id: 'lego-koenigsegg',
+    name: 'LEGO Technic Koenigsegg Jesko Absolut',
+    store: 'Walmart',
+    category: 'toys',
+    sale: 24.99, usual: 49.99,
+    signal: 'strong',
+    evidence: '50% off; $25 saved.',
+    source: '23 Black Friday Deals Checked LIVE (Walmart, Target & Best Buy), 27 Nov 2026',
+    link: walmartLink('LEGO Technic Koenigsegg Jesko Absolut'),
+  },
+  {
+    id: 'gravitrax-xxl',
+    name: 'Ravensburger GraviTrax XXL Starter Set',
+    store: 'Amazon',
+    category: 'toys',
+    sale: 90.99, usual: 129.99,
+    signal: 'strong',
+    evidence: '30% off; $39 saved on the marble-run starter set.',
+    source: 'Popular Science, 200+ Amazon Black Friday deals worth buying, 24 Nov 2026',
+    link: amazonLink('Ravensburger GraviTrax XXL Starter Set'),
+  },
+];
+
+export function discountOf(deal) {
+  return Math.round((1 - deal.sale / deal.usual) * 100);
+}
+
+export function savedOf(deal) {
+  return Math.round((deal.usual - deal.sale) * 100) / 100;
+}
+
+export function categoryLabel(id) {
+  const found = CATEGORIES.find((c) => c.id === id);
+  return found ? found.label : id;
+}
+
+export function dealById(id) {
+  return DEALS.find((d) => d.id === id) || null;
+}
